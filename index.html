@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Naiya </title>
+
+  <!-- Baris ini menghubungkan file ke TailwindCSS, framework CSS yang membuat desain tampil modern dan responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Mengimpor font “Poppins” dari Google Fonts agar tampilan teks jadi lembut dan kekinian -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Bagian ini mengatur tampilan dasar halaman, seperti font, warna latar, dan posisi kalkulator */
+    body {
+      font-family: 'Poppins', sans-serif; /* Mengatur agar semua teks menggunakan font Poppins */
+      background: linear-gradient(135deg, #a7c7e7, #f8c8dc); /* Memberi latar belakang gradasi biru pastel ke pink pastel */
+      min-height: 100vh; /* Agar tinggi halaman memenuhi layar penuh */
+      display: flex;
+      justify-content: center; /* Menengahkan kalkulator secara horizontal */
+      align-items: center; /* Menengahkan kalkulator secara vertikal */
+    }
+
+    /*  Kontainer utama transparan dengan efek blur lembut */
+    .calc-container {
+      background: rgba(255, 255, 255, 0.25); /* Warna putih transparan */
+      backdrop-filter: blur(10px); /* Memberikan efek blur pada latar belakang (efek kaca buram / glassmorphism) */
+      border-radius: 2rem; /* Membuat sudut kontainer membulat */
+      padding: 2rem; /* Jarak isi dengan tepi kontainer */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Efek bayangan lembut agar terlihat melayang */
+    }
+
+    /* Tombol pastel dan efek hover */
+    .btn-calc {
+      transition: all 0.2s ease-in-out; /* Transisi halus saat tombol berubah warna atau posisi */
+      border-radius: 50%; /* Membuat tombol berbentuk bulat */
+      box-shadow: 0 0 0px transparent; /* Menghapus bayangan awal */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Saat kursor diarahkan ke tombol (hover), tombol sedikit membesar */
+    .btn-calc:hover {
+      transform: scale(1.05);
+    }
+
+    /* Efek glow lembut saat tombol diklik */
+    .btn-calc:active {
+      /* Saat diklik, tombol tampak menyala dengan cahaya lembut pink dan biru pastel */
+      box-shadow: 0 0 20px rgba(255, 192, 203, 0.7),
+                  0 0 25px rgba(173, 216, 230, 0.6);
+      transform: scale(0.97); /* Sedikit mengecil untuk efek tekan */
+    }
+
+    /* Mengatur ukuran font tampilan agar responsif di berbagai perangkat */
+    #display {
+      font-size: clamp(1.5rem, 6vw, 3rem); /* Ukuran teks otomatis menyesuaikan layar */
+      word-wrap: break-word; /* Jika hasil panjang, teks turun ke bawah */
+      overflow-x: auto; /* Mengizinkan teks bergeser ke kanan jika terlalu panjang */
+    }
+
+    /* Menyesuaikan tampilan scrollbar biar lebih halus dan rapi */
+    #display::-webkit-scrollbar {
+      height: 6px;
+    }
+    #display::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bagian ini adalah kontainer utama kalkulator -->
+  <div class="calc-container w-full max-w-sm space-y-4 text-white text-center">
+
+    <!-- Judul dan identitas pembuat -->
+    <h1 class="text-3xl font-bold text-white drop-shadow-md"> Kalkulator Naiya </h1>
+    <p class="text-sm text-white/90 font-medium">Nama: <b>Naiya Ahdania</b> | NIM: <b>1710624134</b></p>
+
+    <!-- Layar tampilan hasil dan input -->
+    <div class="bg-white/30 rounded-xl p-4 shadow-inner">
+      <!-- Input hanya untuk menampilkan hasil, tidak bisa diketik manual -->
+      <input type="text" id="display"
+        class="w-full bg-transparent text-right font-bold text-white outline-none"
+        readonly placeholder="0">
+    </div>
+
+    <!-- Grid tombol kalkulator: tiap baris berisi 4 tombol -->
+    <div class="grid grid-cols-4 gap-3">
+
+      <!-- Tombol “C” untuk menghapus semua isi -->
+      <button data-value="C" class="btn-calc bg-pink-400 hover:bg-pink-500 text-2xl font-bold p-5">C</button>
+
+      <!-- Tombol “DEL” untuk menghapus satu karakter terakhir -->
+      <button data-value="DEL" class="btn-calc bg-blue-400 hover:bg-blue-500 text-2xl font-bold p-5">DEL</button>
+
+      <!-- Tombol persen -->
+      <button data-value="%" class="btn-calc bg-pink-300 hover:bg-pink-400 text-2xl font-bold p-5">%</button>
+
+      <!-- Tombol pembagian -->
+      <button data-value="/" class="btn-calc bg-blue-300 hover:bg-blue-400 text-2xl font-bold p-5">/</button>
+
+      <!-- Tombol angka 7–9 dan operator kali -->
+      <button data-value="7" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">7</button>
+      <button data-value="8" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">8</button>
+      <button data-value="9" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">9</button>
+      <button data-value="*" class="btn-calc bg-blue-300 hover:bg-blue-400 text-2xl font-bold p-5">x
+</button>
+
+      <!-- Tombol angka 4–6 dan operator minus -->
+      <button data-value="4" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">4</button>
+      <button data-value="5" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">5</button>
+      <button data-value="6" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">6</button>
+      <button data-value="-" class="btn-calc bg-blue-300 hover:bg-blue-400 text-2xl font-bold p-5">-</button>
+
+      <!-- Tombol angka 1–3 dan operator tambah -->
+      <button data-value="1" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">1</button>
+      <button data-value="2" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">2</button>
+      <button data-value="3" class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">3</button>
+      <button data-value="+" class="btn-calc bg-blue-300 hover:bg-blue-400 text-2xl font-bold p-5">+</button>
+
+      <!-- Tombol angka 0 (lebar 2 kolom), koma, titik, dan sama dengan -->
+      <button data-value="0" class="btn-calc col-span-2 bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">0</button>
+      <button data-value="," class="btn-calc bg-white/40 hover:bg-white/60 text-2xl font-bold p-5">,</button>
+      <button data-value="=" class="btn-calc bg-green-400 hover:bg-green-500 text-2xl font-bold p-5">=</button>
+    </div>
+  </div>
+
+  <script>
+    // Script dijalankan setelah seluruh elemen HTML selesai dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // Mendapatkan elemen layar dan semua tombol
+      const display = document.getElementById('display');
+      const buttons = document.querySelectorAll('.btn-calc');
+
+      // Fungsi untuk menghapus seluruh isi layar
+      function clearDisplay() {
+        display.value = '';
+      }
+
+      // Fungsi untuk menghapus satu karakter terakhir (seperti tombol backspace)
+      function deleteLastChar() {
+        display.value = display.value.slice(0, -1);
+      }
+
+      // Fungsi untuk menambahkan angka atau operator ke layar
+      function appendToDisplay(value) {
+        display.value += value;
+        display.scrollLeft = display.scrollWidth; // Agar angka panjang tetap terlihat (layar otomatis geser ke kanan)
+      }
+
+      // Fungsi untuk menghitung hasil operasi matematika
+      function calculateResult() {
+        try {
+          // Mengganti simbol % dengan /100 agar bisa dihitung sebagai persen
+          let result = eval(display.value.replace(/%/g, '/100'));
+          // Mengecek apakah hasilnya angka valid
+          if (isFinite(result)) display.value = result;
+          else throw new Error("Invalid");
+        } catch {
+          // Jika terjadi error (misalnya input tidak lengkap), tampilkan “Error” dan hapus otomatis setelah 1,5 detik
+          display.value = 'Error';
+          setTimeout(clearDisplay, 1500);
+        }
+      }
+
+      // Event listener untuk setiap tombol kalkulator
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const value = button.getAttribute('data-value');
+          // Mengecek fungsi berdasarkan jenis tombol yang diklik
+          switch(value) {
+            case 'C': clearDisplay(); break; // Menghapus semua isi layar
+            case 'DEL': deleteLastChar(); break; // Menghapus satu karakter terakhir
+            case '=': calculateResult(); break; // Menghitung hasil
+            default: appendToDisplay(value); break; // Menambahkan angka/operator ke layar
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
